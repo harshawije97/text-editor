@@ -9,14 +9,17 @@ import { FixedToolbar } from "@/components/ui/fixed-toolbar";
 import { MarkToolbarButton } from "@/components/ui/mark-toolbar-button";
 import {
   editorPlugins,
-  elementToolBarPlugins,
   markToolBarPlugins,
 } from "./editor/plugin";
-import { ToolBarElement } from "./editor/tool-bar-element";
 import {
+  EquationToolbarButton,
+  HeadingToolbarButton,
+  ImageMediaUpload,
   ListToolbarButton,
+  TextColorToolbarButton,
 } from "./editor/buttons/toolbar-buttons";
 import { FontSizeToolbarButton } from "./ui/font-size-toolbar-button";
+import { LinkToolbarButton } from "./ui/link-toolbar-button";
 
 const initialValue: Value = [];
 
@@ -38,23 +41,13 @@ function RichEditor() {
               {plugin.icon ? <plugin.icon /> : plugin.title.toUpperCase()}
             </MarkToolbarButton>
           ))}
+          <TextColorToolbarButton />
+          <FontSizeToolbarButton />
           {/* Element Toolbar Buttons */}
-          {elementToolBarPlugins.map((plugin) => (
-            <ToolBarElement
-              key={plugin.key}
-              title={plugin.title}
-              editor={editor}
-            >
-              {plugin.icon ? <plugin.icon /> : plugin.title.toUpperCase()}
-            </ToolBarElement>
-          ))}
-          {/* <TextColorToolbarButton />
-          <CallOutToolbarButton />
-          <ColumnToolbarButton />
+          <HeadingToolbarButton />
           <EquationToolbarButton />
           <LinkToolbarButton />
-          <ImageMediaUpload /> */}
-          <FontSizeToolbarButton />
+          <ImageMediaUpload />
           <ListToolbarButton />
         </FixedToolbar>
         <EditorContainer>

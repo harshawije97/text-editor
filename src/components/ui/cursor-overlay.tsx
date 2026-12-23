@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 
-import { AIChatPlugin } from '@platejs/ai/react';
+// import { AIChatPlugin } from '@platejs/ai/react';
 import {
   type CursorData,
   type CursorOverlayState,
@@ -34,11 +34,11 @@ function Cursor({
   selectionRects,
 }: CursorOverlayState<CursorData>) {
   const editor = useEditorRef();
-  const streaming = usePluginOption(AIChatPlugin, 'streaming');
+  // const streaming = usePluginOption(AIChatPlugin, 'streaming');
   const { style, selectionStyle = style } = data ?? ({} as CursorData);
   const isCursor = RangeApi.isCollapsed(selection);
 
-  if (streaming) return null;
+  // if (streaming) return null;
 
   // Skip overlay for multi-cell table selection (table has its own selection UI)
   if (id === 'selection' && selection) {

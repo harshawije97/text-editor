@@ -1,7 +1,7 @@
 "use client";
 import { ToolbarButton } from "@/components/ui/toolbar";
 import { insertCallout } from "@platejs/callout";
-import { insertColumnGroup } from "@platejs/layout";
+import { insertColumnGroup, toggleColumnGroup } from "@platejs/layout";
 import { insertInlineEquation } from "@platejs/math";
 import { PlaceholderPlugin } from "@platejs/media/react";
 import {
@@ -14,7 +14,14 @@ import {
 } from "lucide-react";
 import { useEditorRef, useEditorSelector } from "platejs/react";
 import React from "react";
-import { COLORS, LIST_STYLES, MediaUploadButtonProps } from "./utils";
+import {
+  COLORS,
+  groups,
+  items,
+  LIST_STYLES,
+  listTypes,
+  MediaUploadButtonProps,
+} from "./utils";
 import { KEYS } from "platejs";
 import {
   Popover,
@@ -22,6 +29,81 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { toggleList } from "@platejs/list";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+// Heading button
+export function HeadingToolbarButton() {
+  const editor = useEditorRef();
+
+  const value = useEditorSelector((editor) => {
+    const node = editor.api.block()?.[0];
+    if (!node) return "p";
+
+    const type = (node.listStyleType ?? node.type) as string;
+    return items.some((item) => item.value === type) ? type : "p";
+  }, []);
+
+  const handleChange = (next: string | null) => {
+    if (!next) return;
+
+    editor.tf.withoutNormalizing(() => {
+      if (next === "sub" || next === "sup") {
+        // Marks: applying one removes the other
+        editor.tf.toggleMark(next, { remove: next === "sub" ? "sup" : "sub" });
+      } else if (listTypes.includes(next)) {
+        toggleList(editor, { listStyleType: next });
+      } else {
+        // Clear list formatting before changing the block type
+        editor.tf.unsetNodes([
+          "listStyleType",
+          "listStart",
+          "checked",
+          "indent",
+        ]);
+
+        if (next === "columns") {
+          toggleColumnGroup(editor, { columns: 2 });
+        } else {
+          editor.tf.setNodes({ type: next });
+        }
+      }
+    });
+
+    // Return focus to the editor after the menu closes
+    setTimeout(() => editor.tf.focus(), 0);
+  };
+
+  return (
+    <Select items={items} value={value} onValueChange={handleChange}>
+      <SelectTrigger className="w-45">
+        <SelectValue placeholder="Text" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectGroup>
+          {groups.map((group) => (
+            <SelectGroup key={group.label}>
+              <SelectLabel>{group.label}</SelectLabel>
+              {group.items.map(({ value, label, icon: Icon }) => (
+                <SelectItem key={value} value={value}>
+                  <Icon />
+                  {label}
+                </SelectItem>
+              ))}
+            </SelectGroup>
+          ))}
+        </SelectGroup>
+      </SelectContent>
+    </Select>
+  );
+}
 
 export function ColumnToolbarButton() {
   const editor = useEditorRef();
