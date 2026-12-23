@@ -7,16 +7,14 @@ import { PlaceholderPlugin } from "@platejs/media/react";
 import {
   Baseline,
   Columns2,
-  Image,
+  ImageUp,
   InfoIcon,
   List,
-  LucideIcon,
   Sigma,
-  Table,
 } from "lucide-react";
 import { useEditorRef, useEditorSelector } from "platejs/react";
 import React from "react";
-import { COLORS, LIST_STYLES, MAX, MediaUploadButtonProps } from "./utils";
+import { COLORS, LIST_STYLES, MediaUploadButtonProps } from "./utils";
 import { KEYS } from "platejs";
 import {
   Popover,
@@ -24,7 +22,6 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { toggleList } from "@platejs/list";
-import { insertTable } from "@platejs/table";
 
 export function ColumnToolbarButton() {
   const editor = useEditorRef();
@@ -93,8 +90,6 @@ export function TextColorToolbarButton() {
     </Popover>
   );
 }
-
-
 
 // List styles
 export function ListToolbarButton() {
@@ -213,7 +208,7 @@ function MediaUploadButton({
 export function ImageMediaUpload() {
   return (
     <MediaUploadButton accept="image/*" multiple={false}>
-      <Image />
+      <ImageUp />
     </MediaUploadButton>
   );
 }

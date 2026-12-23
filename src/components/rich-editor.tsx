@@ -14,14 +14,8 @@ import {
 } from "./editor/plugin";
 import { ToolBarElement } from "./editor/tool-bar-element";
 import {
-  CallOutToolbarButton,
-  ColumnToolbarButton,
-  EquationToolbarButton,
-  ImageMediaUpload,
   ListToolbarButton,
-  TextColorToolbarButton,
 } from "./editor/buttons/toolbar-buttons";
-import { LinkToolbarButton } from "./ui/link-toolbar-button";
 import { FontSizeToolbarButton } from "./ui/font-size-toolbar-button";
 
 const initialValue: Value = [];
