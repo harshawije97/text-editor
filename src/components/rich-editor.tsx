@@ -13,14 +13,16 @@ import {
   markToolBarPlugins,
 } from "./editor/plugin";
 import { ToolBarElement } from "./editor/tool-bar-element";
-import { ToolbarButton } from "./ui/toolbar";
-import { InfoIcon } from "lucide-react";
 import {
+  CallOutToolbarButton,
   ColumnToolbarButton,
   EquationToolbarButton,
   ImageMediaUpload,
+  ListToolbarButton,
+  TextColorToolbarButton,
 } from "./editor/buttons/toolbar-buttons";
 import { LinkToolbarButton } from "./ui/link-toolbar-button";
+import { FontSizeToolbarButton } from "./ui/font-size-toolbar-button";
 
 const initialValue: Value = [];
 
@@ -52,22 +54,17 @@ function RichEditor() {
               {plugin.icon ? <plugin.icon /> : plugin.title.toUpperCase()}
             </ToolBarElement>
           ))}
-          <ToolbarButton
-            onClick={() => {
-              editor.tf.insert.callout({
-                variant: "success",
-              });
-            }}
-          >
-            <InfoIcon />
-          </ToolbarButton>
+          {/* <TextColorToolbarButton />
+          <CallOutToolbarButton />
           <ColumnToolbarButton />
           <EquationToolbarButton />
           <LinkToolbarButton />
-          <ImageMediaUpload />
+          <ImageMediaUpload /> */}
+          <FontSizeToolbarButton />
+          <ListToolbarButton />
         </FixedToolbar>
         <EditorContainer>
-          <Editor placeholder="Type your amazing content here..." />
+          <Editor placeholder="Start writing your content..." />
         </EditorContainer>
       </Plate>
     </div>

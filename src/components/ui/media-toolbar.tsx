@@ -26,7 +26,6 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Popover,
   PopoverContent,
-  PopoverTrigger,
 } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
 

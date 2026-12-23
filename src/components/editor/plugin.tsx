@@ -6,10 +6,14 @@ import {
   Heading3,
   Heading4,
   Heading5,
+  Highlighter,
   ItalicIcon,
   LetterH,
   LucideIcon,
   Quote,
+  StrikethroughIcon,
+  Subscript,
+  Superscript,
   Underline,
 } from "lucide-react";
 import { CalloutPlugin } from "@platejs/callout/react";
@@ -37,7 +41,19 @@ import { FileElement } from "../ui/media-file-node";
 import { PlaceholderElement } from "../ui/media-placeholder-node";
 import { MediaUploadToast } from "../ui/media-upload-toast";
 import { VideoElement } from "../ui/media-video-node";
-import { MediaKit } from "./plugins/media-kit";
+import { BasicMarksKit } from "./plugins/basic-marks-kit";
+import { ListPlugin } from "@platejs/list/react";
+import { FontKit } from "./plugins/font-kit";
+import { IndentPlugin } from "@platejs/indent/react";
+import {
+  BulletedListRules,
+  OrderedListRules,
+  TaskListRules,
+} from "@platejs/list";
+import { BlockList } from "../ui/block-list";
+import { BlockPlaceholderPlugin } from "platejs/react";
+import { CursorOverlayPlugin } from "@platejs/selection/react";
+import { CursorOverlay } from "@/components/ui/cursor-overlay";
 
 const CalloutKit = [CalloutPlugin.withComponent(CalloutElement)];
 const LinkKit = [
@@ -78,18 +94,65 @@ const MediaToolKit = [
   }),
 ];
 
+// ** Add your plugins here
 export const editorPlugins = [
   ...BasicBlocksKit,
+  ...BasicMarksKit,
   ...CalloutKit,
   ...ColumnKit,
   ...MathKit,
   ...LinkKit,
   ...MediaToolKit,
+  BlockPlaceholderPlugin.configure({
+    options: {
+      placeholders: {
+        [KEYS.p]: "Type something...",
+        [KEYS.h1]: "Untitled",
+        [KEYS.blockquote]: "Quote",
+        [KEYS.codeBlock]: "Code",
+      },
+      className:
+        "before:absolute before:cursor-text before:text-muted-foreground/80 before:content-[attr(placeholder)]",
+      query: ({ path }) => path.length === 1,
+    },
+  }),
   CaptionPlugin.configure({
     options: {
       query: {
         allow: [KEYS.img, KEYS.video, KEYS.audio, KEYS.file, KEYS.mediaEmbed],
       },
+    },
+  }),
+  ...FontKit,
+  IndentPlugin.configure({
+    inject: {
+      nodeProps: {
+        styleKey: "marginLeft",
+      },
+      targetPlugins: [...KEYS.heading, KEYS.p, KEYS.blockquote],
+    },
+    options: {
+      offset: 24,
+      unit: "px",
+      indentMax: 10,
+    },
+  }),
+  ListPlugin.configure({
+    inputRules: [
+      BulletedListRules.markdown({ variant: "-" }),
+      OrderedListRules.markdown({ variant: "." }),
+      TaskListRules.markdown({ checked: false }),
+    ],
+    inject: {
+      targetPlugins: [...KEYS.heading, KEYS.p, KEYS.blockquote, KEYS.codeBlock],
+    },
+    render: {
+      belowNodes: BlockList,
+    },
+  }),
+  CursorOverlayPlugin.configure({
+    render: {
+      afterEditable: () => <CursorOverlay />,
     },
   }),
 ];
@@ -119,6 +182,30 @@ export const markToolBarPlugins: PluginBase[] = [
     title: "U",
     icon: Underline,
     nodeType: KEYS.underline,
+  },
+  {
+    key: crypto.randomUUID(),
+    title: "A",
+    icon: Highlighter,
+    nodeType: KEYS.highlight,
+  },
+  {
+    key: crypto.randomUUID(),
+    title: "Strike",
+    icon: StrikethroughIcon,
+    nodeType: KEYS.strikethrough,
+  },
+  {
+    key: crypto.randomUUID(),
+    title: "Strike",
+    icon: Subscript,
+    nodeType: KEYS.sub,
+  },
+  {
+    key: crypto.randomUUID(),
+    title: "Strike",
+    icon: Superscript,
+    nodeType: KEYS.sup,
   },
 ];
 
